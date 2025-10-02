@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>خاله آوا (مائده) — خدمات</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0b0d;
+      --card:#0f1113;
+      --neon-pink: #ff49b8;
+      --neon-green: #33ffcc;
+      --muted:#9aa0a6;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Comfortaa', system-ui, sans-serif;
+      background:
+        radial-gradient(600px 400px at 10% 20%, rgba(51,255,204,0.04), transparent 10%),
+        radial-gradient(500px 350px at 90% 80%, rgba(255,73,184,0.03), transparent 10%),
+        var(--bg);
+      color:#e8eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:40px 20px;
+    }
+
+    /* container */
+    .site {
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    /* header */
+    header {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:22px;
+      border-radius:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      backdrop-filter: blur(6px);
+      margin-bottom:32px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+    .logo {
+      width:88px;
+      height:88px;
+      border-radius:14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:28px;
+      color:var(--bg);
+      background: linear-gradient(135deg, var(--neon-pink), var(--neon-green));
+      box-shadow: 0 6px 30px rgba(51,255,204,0.06), inset 0 -6px 18px rgba(0,0,0,0.25);
+    }
+    .title {
+      line-height:1;
+    }
+    .title h1{
+      margin:0;
+      font-size:22px;
+      letter-spacing:0.6px;
+      color:linear-gradient(90deg,var(--neon-pink),var(--neon-green));
+    }
+    .title p{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    nav {
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .btn {
+      padding:10px 14px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      cursor:pointer;
+      font-weight:600;
+      font-size:13px;
+      color:#eaf7ff;
+      transition: transform .18s, box-shadow .18s;
+    }
+    .btn:hover{ transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+
+    /* hero */
+    .hero {
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:28px;
+      align-items:stretch;
+      margin-bottom:28px;
+    }
+    .hero-card{
+      padding:28px;
+      border-radius:16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    }
+    .hero-card h2{
+      margin:0 0 8px 0;
+      font-size:26px;
+      color:var(--neon-pink);
+      text-shadow: 0 2px 18px rgba(255,73,184,0.12);
+    }
+    .hero-card p{ margin:0; color:var(--muted); }
+
+    .profile {
+      border-radius:12px;
+      overflow:hidden;
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      text-align:center;
+      padding:18px;
+      background: linear-gradient(135deg, rgba(255,73,184,0.04), rgba(51,255,204,0.03));
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .avatar {
+      width:160px; height:160px; border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03));
+      display:flex; align-items:center; justify-content:center;
+      font-size:40px; font-weight:700; color:var(--neon-pink);
+      box-shadow: 0 10px 30px rgba(255,73,184,0.06), inset 0 -6px 24px rgba(0,0,0,0.25);
+    }
+    .profile h3{ margin:0; font-size:18px; color:#fff; }
+    .profile p{ margin:0; color:var(--muted); font-size:13px; }
+
+    /* services grid */
+    .services {
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+      gap:18px;
+      margin-bottom:30px;
+    }
+    .service {
+      padding:18px;
+      border-radius:14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      border:1px solid rgba(255,255,255,0.03);
+      transition: transform .18s, box-shadow .18s;
+      position:relative;
+      overflow:hidden;
+    }
+    .service:hover{
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    }
+    .service h4{
+      margin:0 0 8px 0;
+      font-size:18px;
+      color:var(--neon-green);
+    }
+    .service p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+    }
+    .price {
+      position:absolute;
+      top:12px;
+      left:12px;
+      font-weight:700;
+      color:rgba(255,255,255,0.06);
+      font-size:12px;
+      transform: rotate(-12deg);
+      pointer-events:none;
+    }
+
+    footer{
+      margin-top:18px;
+      padding:16px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* responsive */
+    @media (max-width:920px){
+      .hero{ grid-template-columns: 1fr; }
+      header{flex-direction:column; align-items:stretch}
+      .logo{width:72px;height:72px;font-size:24px}
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo">آوا</div>
+        <div class="title">
+          <h1>خاله آوا ( مائده )</h1>
+          <p>خدمات آرامش‌بخش و حرفه‌ای — رزرو و مشاوره</p>
+        </div>
+      </div>
+
+      <nav>
+        <button class="btn" onclick="scrollToSection('services')">خدمات</button>
+        <button class="btn" onclick="scrollToSection('about')">درباره</button>
+        <button class="btn" onclick="scrollToSection('contact')">تماس</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h2>خوش آمدید — تجربه‌ای شاهکار</h2>
+        <p>خدمات ما ترکیبی از مراقبت حرفه‌ای، آرامش‌بخشی و استانداردهای بالا است. از ماساژهای کلاسیک تا پدیکور و مراقبت‌های تخصصی — همه در محیطی آرام و تمیز.</p>
+        <div style="height:18px"></div>
+        <div class="services" id="services">
+          <article class="service">
+            <div class="price">۱ جلسه</div>
+            <h4>ماساژ حرفه‌ای</h4>
+            <p>ماساژ سوئدی، ریلکسی و درمانی — با مواد طبیعی و ماساژورهای مجرب برای کاهش استرس و تسکین دردهای موضعی.</p>
+          </article>
+
+          <article class="service">
+            <div class="price">پکیج</div>
+            <h4>خدمات آرامش‌بخش</h4>
+            <p>روتین‌های آرامش‌بخش شامل آروماتراپی، حولهٔ گرم و موسیقی مخصوص جهت تجربه‌ای لذت‌بخش و بازسازی انرژی.</p>
+          </article>
+
+          <article class="service">
+            <div class="price">ویژه</div>
+            <h4>پدیکور و مراقبت پا</h4>
+            <p>خدمات حرفه‌ای پدیکور، ماساژ کف پا و مشاورهٔ مراقبتی برای پوست و ناخن‌ها.</p>
+          </article>
+
+          <article class="service">
+            <div class="price">اختصاصی</div>
+            <h4>مشاوره و خدمات شخصی‌سازی شده</h4>
+            <p>اگر نیاز یا درخواست خاصی دارید — برنامه‌ای اختصاصی برای شما طراحی می‌کنیم (رزرو‌های خصوصی و زمان‌بندی منعطف).</p>
+          </article>
+        </div>
+      </div>
+
+      <aside class="profile">
+        <div class="avatar">م</div>
+        <h3>مائده (خاله آوا)</h3>
+        <p>سابقهٔ بیش از ۸ سال در خدمات مراقبتی و آرامش‌بخش — محیط امن و حرفه‌ای.</p>
+        <div style="height:10px"></div>
+        <button class="btn" onclick="scrollToSection('contact')">رزرو وقت</button>
+      </aside>
+    </section>
+
+    <section id="about" class="hero-card" style="margin-bottom:18px;">
+      <h2>دربارهٔ ما</h2>
+      <p>ما به کیفیت، رعایت پاکیزگی و احترام به مشتری اهمیت ویژه می‌دهیم. تمامی جلسات در محیطی آرام و محرمانه برگزار می‌شوند. رضایت و امنیت شما اولویت ماست.</p>
+    </section>
+
+    <section id="contact" class="hero-card">
+      <h2>تماس و رزرو</h2>
+      <p>برای رزرو یا پرسش دربارهٔ خدمات، می‌توانید از طریق ایمیل یا شمارهٔ تلفن زیر تماس بگیرید (در این نمونه شماره و ایمیل نمونه است).</p>
+      <p style="margin-top:12px; color:var(--muted)"><strong>ایمیل:</strong> sample@example.com &nbsp; — &nbsp; <strong>تلفن:</strong> ۰۹۱۲-۱۲۳-۴۵۶۷</p>
+    </section>
+
+    <footer>
+      © تمامی حقوق محفوظ است — خاله آوا (مائده)
+    </footer>
+  </div>
+
+  <script>
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  </script>
+</body>
+</html>
